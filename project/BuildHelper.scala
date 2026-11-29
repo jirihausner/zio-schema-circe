@@ -82,6 +82,7 @@ object BuildHelper {
         Seq(
           "-Xignore-scala2-macros",
           "-Xkind-projector",
+          "-Yfuture-lazy-vals",
           "-source:3.3",
         )
       case Some((2, 13)) =>
@@ -163,6 +164,11 @@ object BuildHelper {
     scalacOptions += {
       if (crossProjectPlatform.value == NativePlatform)
         "-P:scalanative:genStaticForwardersForNonTopLevelObjects"
+      else ""
+    },
+    scalacOptions -= {
+      if (crossProjectPlatform.value == NativePlatform)
+        "-Yfuture-lazy-vals"
       else ""
     },
     Test / fork := crossProjectPlatform.value ==
