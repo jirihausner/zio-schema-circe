@@ -22,10 +22,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Restore Coursier cache
-        uses: coursier/cache-action@v8.1.1
+        uses: coursier/cache-action@v9.0.1
         id: coursier-cache
       - name: Setup Scala, JDK
-        uses: coursier/setup-action@v3.0.2
+        uses: coursier/setup-action@v3.1.1
         with:
           apps: sbt
       - name: Fetch dependencies
@@ -48,10 +48,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Restore Coursier cache
-        uses: coursier/cache-action@v8.1.1
+        uses: coursier/cache-action@v9.0.1
         id: coursier-cache
       - name: Setup Scala, JDK
-        uses: coursier/setup-action@v3.0.2
+        uses: coursier/setup-action@v3.1.1
         with:
           apps: sbt
           jvm: ${{ matrix.java }}
@@ -71,10 +71,10 @@ jobs:
       - name: Fetch tags
         run: git fetch --depth=300 origin +refs/tags/*:refs/tags/*
       - name: Restore Coursier cache
-        uses: coursier/cache-action@v8.1.1
+        uses: coursier/cache-action@v9.0.1
         id: coursier-cache
       - name: Setup Scala, JDK
-        uses: coursier/setup-action@v3.0.2
+        uses: coursier/setup-action@v3.1.1
         with:
           jvm: temurin:21
           apps: sbt
@@ -99,7 +99,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup Scala, JDK
-        uses: coursier/setup-action@v3.0.2
+        uses: coursier/setup-action@v3.1.1
         with:
           apps: sbt
       - name: Run release
