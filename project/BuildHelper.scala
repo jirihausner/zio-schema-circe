@@ -37,7 +37,7 @@ object BuildHelper {
     val circeDerivation = "0.13.0-M5"
     val jsoniter        = "2.43.0"
     val scalaJavaTime   = "2.7.0"
-    val zio             = "2.1.27"
+    val zio             = "2.1.28"
     val zioSchema       = "1.9.2"
   }
 
